@@ -176,11 +176,15 @@ if (!DATA || !Array.isArray(DATA.items)) {
 
   function card(it) {
     const gzhUrl = safeUrl(it.公众号链接);
+    const docUrl = safeUrl(it.资料链接);
     const linkItem = (href, label) => `<span class="link-item">
       <a class="link" href="${esc(href)}" target="_blank" rel="noopener">${label} <span aria-hidden="true">→</span></a>
       <button class="copy link-copy" type="button" data-copy="${esc(href)}">复制链接</button>
     </span>`;
-    const links = gzhUrl ? linkItem(gzhUrl, '公众号') : '';
+    const links = [
+      gzhUrl ? linkItem(gzhUrl, '公众号') : '',
+      docUrl ? linkItem(docUrl, '学习资料') : ''
+    ].filter(Boolean).join('');
     return `
       <article class="card">
         <div class="card-head">

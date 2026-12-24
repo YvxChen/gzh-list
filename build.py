@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-FIELDS = ["名称", "微信号", "领域", "简介", "更新频率", "公众号链接", "负责人", "备注"]
+FIELDS = ["名称", "微信号", "领域", "简介", "更新频率", "公众号链接", "资料链接", "负责人", "备注"]
 
 
 def main():
